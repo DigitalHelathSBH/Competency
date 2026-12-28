@@ -1,0 +1,12 @@
+# ใช้บน 10.0.120.47 ที่ ~/competency (http://10.0.120.17/competency ผ่าน Nginx)
+services:
+  competency:
+    image: competency:latest
+    pull_policy: never
+    container_name: competency
+    restart: unless-stopped
+    network_mode: bridge # ห้ามใช้ network ของ compose: เคยทับช่วง IP ของ SQL Server
+    user: "1002:1002" # beer บน .47 เจ้าของ .env (chmod 600)
+    ports: ["127.0.0.1:3011:3011"]
+    volumes: ["./.env:/app/.env.local:ro"]
+    tmpfs: ["/app/.next/cache:uid=1002,gid=1002"]

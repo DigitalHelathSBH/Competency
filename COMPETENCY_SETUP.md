@@ -104,3 +104,16 @@ npm run build
 ```
 
 หมายเหตุ: ตั้ง `experimental.cpus = 1` ใน `next.config.ts` เพื่อไม่ให้ Next build ใช้ worker เยอะเกินไปบน server เล็ก ๆ
+
+
+## 9. Deploy
+
+เว็บจริงรันเป็น container `competency` บน 10.0.120.47 (โฟลเดอร์ `~/competency`) commit ให้ครบแล้วรันจาก Git Bash ที่ root ของโปรเจค:
+
+```bash
+bash ~/.claude/skills/deploy/scripts/deploy-47.sh competency 3011 /competency
+```
+
+- เติม `--check` เพื่อตรวจอย่างเดียว หรือ `--build-only` เพื่อ build บนเครื่องนี้อย่างเดียว
+- image ใช้ `npm ci` ถ้าแก้ `package.json` ต้อง commit `package-lock.json` ที่ตรงกันด้วย
+- ค่า env อยู่ที่ `~/competency/.env` บน server ไม่อยู่ใน image
