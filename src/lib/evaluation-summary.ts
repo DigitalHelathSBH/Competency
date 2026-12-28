@@ -65,6 +65,13 @@ function gradeFor(total: number | null, form: SummaryFormType) {
     if (total >= 60) return "เป็นที่ยอมรับได้";
     return "ต้องปรับปรุง";
   }
+  if (form === "civil") {
+    if (total >= 90) return "ดีเด่น";
+    if (total >= 75) return "ดีมาก";
+    if (total >= 65) return "ดี";
+    if (total >= 60) return "พอใช้";
+    return "ต้องปรับปรุง";
+  }
   if (total >= 95) return "ดีเด่น";
   if (total >= 85) return "ดีมาก";
   if (total >= 75) return "ดี";
